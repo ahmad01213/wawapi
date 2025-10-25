@@ -1,0 +1,90 @@
+@model wawapi.ViewModels.UserDetailResponse
+@{
+    ViewData["Title"] = "حذف المتجر";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                    <i class="bi bi-trash text-red-500"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">حذف المتجر</h2>
+                    <p class="text-sm text-gray-600">هل أنت متأكد من حذف هذا المتجر؟</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <div class="bg-red-50 border border-red-100 rounded-lg p-4 mb-6">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="bi bi-exclamation-triangle text-red-500"></i>
+                    <p class="text-red-700">هذا الإجراء لا يمكن التراجع عنه. سيتم حذف المتجر نهائياً.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Store Info -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h4 class="text-sm font-medium text-gray-500 mb-4">معلومات المتجر</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-500">الاسم الكامل</p>
+                            <p class="text-sm font-medium text-gray-900">@Model.FullName</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">اسم المستخدم</p>
+                            <p class="text-sm font-medium text-gray-900">@Model.UserName</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">البريد الإلكتروني</p>
+                            <p class="text-sm font-medium text-gray-900">@Model.Email</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">المدينة</p>
+                            <p class="text-sm font-medium text-gray-900">@Model.City</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h4 class="text-sm font-medium text-gray-500 mb-4">معلومات إضافية</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-500">الحالة</p>
+                            <p class="text-sm font-medium text-gray-900">
+                                @(Model.Status == "Active" ? "نشط" : 
+                                  Model.Status == "Pending" ? "قيد الانتظار" : 
+                                  "محظور")
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">تاريخ التسجيل</p>
+                            <p class="text-sm font-medium text-gray-900">@Model.CreatedAt.ToString()</p>
+                        </div>
+                     
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-6 flex items-center justify-end space-x-3 space-x-reverse">
+                <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    إلغاء
+                </a>
+                <form asp-action="Delete" method="post" class="inline">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+                        حذف
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> 

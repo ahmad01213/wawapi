@@ -1,0 +1,94 @@
+@model IEnumerable<wawapi.ViewModels.UserDetailResponse>
+@{
+    ViewData["Title"] = "السائقين";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="bi bi-truck text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">السائقين</h2>
+                        <p class="text-sm text-gray-600">إدارة السائقين</p>
+                    </div>
+                </div>
+                <a href="@Url.Action("Create")" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="bi bi-plus-lg ml-2"></i>
+                    إضافة سائق
+                </a>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-100">
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">#</th>
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">السائق</th>
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">البريد الإلكتروني</th>
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">المدينة</th>
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">الحالة</th>
+                        <th class="px-6 py-3 text-right text-sm font-medium text-gray-500">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @{int counter = 1;}
+                    @foreach (var driver in Model)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 text-sm text-gray-500">@counter</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-3 space-x-reverse">
+                                    <div class="w-10 h-10 rounded-full overflow-hidden border border-gray-200">
+                                        @if (!string.IsNullOrEmpty(driver.ProfileImage))
+                                        {
+                                            <img src="@driver.ProfileImage" alt="@driver.FullName" class="w-full h-full object-cover" />
+                                        }
+                                        else
+                                        {
+                                            <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                                <i class="bi bi-person text-gray-400"></i>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-gray-900">@driver.FullName</div>
+                                        <div class="text-sm text-gray-500">@driver.Id</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">@driver.Email</td>
+                            <td class="px-6 py-4 text-sm text-gray-500">@driver.City</td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs font-medium rounded-full @(driver.Status == "active" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")">
+                                    @(driver.Status == "active" ? "نشط" : "غير نشط")
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <a href="@Url.Action("Edit", new { id = driver.Id })" class="p-2 text-gray-400 hover:text-primary transition-colors">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="@Url.Action("Details", new { id = driver.Id })" class="p-2 text-gray-400 hover:text-primary transition-colors">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Delete", new { id = driver.Id })" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        counter++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div> 

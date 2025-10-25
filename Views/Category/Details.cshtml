@@ -1,0 +1,71 @@
+@model wawapi.Models.Category
+@{
+    ViewData["Title"] = "تفاصيل التصنيف";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">تفاصيل التصنيف</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">معلومات التصنيف</h3>
+                    <dl class="grid grid-cols-3 gap-4">
+                        <dt class="text-sm font-medium text-gray-500">رقم التصنيف</dt>
+                        <dd class="col-span-2 text-sm text-gray-900">@Model.Id</dd>
+
+                        <dt class="text-sm font-medium text-gray-500">اسم التصنيف</dt>
+                        <dd class="col-span-2 text-sm text-gray-900">@Model.Name</dd>
+
+                        <dt class="text-sm font-medium text-gray-500">التصنيف الأب</dt>
+                        <dd class="col-span-2 text-sm text-gray-900">
+                            @{
+                                var parentCategories = ViewBag.ParentCategories as List<wawapi.Models.Category>;
+                                var parentCategory = parentCategories?.FirstOrDefault(p => p.Id == Model.ParentCategoryId);
+                            }
+                            @(parentCategory?.Name ?? "-")
+                        </dd>
+
+                        <dt class="text-sm font-medium text-gray-500">تاريخ الإنشاء</dt>
+                        <dd class="col-span-2 text-sm text-gray-900">@Model.CreatedAt.ToString("yyyy/MM/dd")</dd>
+                    </dl>
+                </div>
+
+                <div class="flex space-x-2 space-x-reverse">
+                    <a href="@Url.Action("Edit", new { id = Model.Id })" class="inline-flex items-center px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">
+                        <i class="bi bi-pencil ml-2"></i>
+                        تعديل
+                    </a>
+                    <a href="@Url.Action("Delete", new { id = Model.Id })" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                        <i class="bi bi-trash ml-2"></i>
+                        حذف
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center items-start">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="text-center">
+                        <img src="@Model.Image" alt="@Model.Name" class="max-w-[300px] rounded-lg shadow-sm" />
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center p-8 bg-gray-50 rounded-lg">
+                        <i class="bi bi-image text-gray-400 text-6xl"></i>
+                        <p class="mt-2 text-sm text-gray-500">لا توجد صورة</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div> 

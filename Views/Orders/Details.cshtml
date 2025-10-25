@@ -1,0 +1,174 @@
+@model wawapi.ViewModels.OrderDetailsViewModel
+@{
+    ViewData["Title"] = "تفاصيل الطلب";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="bi bi-cart text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">تفاصيل الطلب</h2>
+                        <p class="text-sm text-gray-600">عرض معلومات الطلب</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <a href="@Url.Action("Edit", new { id = Model.Order.Id })" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="bi bi-pencil ml-2"></i>
+                        تعديل
+                    </a>
+                    <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                        <i class="bi bi-arrow-right ml-2"></i>
+                        عودة
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Order Info -->
+                <div class="md:col-span-2">
+                    <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">معلومات الطلب</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">رقم الطلب</p>
+                                <p class="font-medium text-gray-900">@Model.Order.OrderNumber</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">الحالة</p>
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    @(Model.Order.Status switch {
+                                        "Pending" => "bg-yellow-100 text-yellow-800",
+                                        "Processing" => "bg-blue-100 text-blue-800",
+                                        "Delivered" => "bg-green-100 text-green-800",
+                                        "Cancelled" => "bg-red-100 text-red-800",
+                                        _ => "bg-gray-100 text-gray-800"
+                                    })">
+                                    @(Model.Order.Status switch {
+                                        "Pending" => "قيد الانتظار",
+                                        "Processing" => "قيد المعالجة",
+                                        "Delivered" => "تم التوصيل",
+                                        "Cancelled" => "ملغي",
+                                        _ => Model.Order.Status
+                                    })
+                                </span>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">طريقة الدفع</p>
+                                <p class="font-medium text-gray-900">
+                                    @(Model.Order.PaymentMethod switch {
+                                        "Cash" => "نقدي",
+                                        "Card" => "بطاقة",
+                                        _ => Model.Order.PaymentMethod
+                                    })
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">تاريخ الطلب</p>
+                                <p class="font-medium text-gray-900">@Model.Order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Details -->
+                    <div class="bg-gray-50 rounded-lg p-6 mt-6 border border-gray-200 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">التفاصيل المالية</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">المبلغ الإجمالي</p>
+                                <p class="font-medium text-gray-900">@Model.Order.TotalAmount.ToString("N2") ريال</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">تكلفة التوصيل</p>
+                                <p class="font-medium text-gray-900">@(Model.Order.DeliveryCost?.ToString("N2") ?? "0.00") ريال</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">الضريبة</p>
+                                <p class="font-medium text-gray-900">@(Model.Order.Tax?.ToString("N2") ?? "0.00") ريال</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Info -->
+                <div class="md:col-span-1">
+                    <div class="bg-gray-50 rounded-lg p-6 border border-gray-200 shadow-sm">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">المعلومات المرتبطة</h3>
+                        <div class="space-y-6">
+                            <!-- Customer -->
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">العميل</p>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    @if (!string.IsNullOrEmpty(Model.CustomerProfileImage))
+                                    {
+                                        <img src="@Model.CustomerProfileImage" alt="صورة العميل" class="w-8 h-8 rounded-full" />
+                                    }
+                                    <div>
+                                        <p class="font-medium text-gray-900">@Model.CustomerFullName</p>
+                                        <p class="text-sm text-gray-600">@Model.CustomerUserName</p>
+                                        <p class="text-sm text-gray-600">@Model.CustomerPhoneNumber</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Store -->
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">المتجر</p>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    @if (!string.IsNullOrEmpty(Model.StoreSellerLogo))
+                                    {
+                                        <img src="@Model.StoreSellerLogo" alt="شعار المتجر" class="w-8 h-8 rounded-full" />
+                                    }
+                                    <div>
+                                        <p class="font-medium text-gray-900">@Model.StoreFullName</p>
+                                        <p class="text-sm text-gray-600">@Model.StorePhoneNumber</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Driver -->
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">السائق</p>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    @if (!string.IsNullOrEmpty(Model.DriverProfileImage))
+                                    {
+                                        <img src="@Model.DriverProfileImage" alt="صورة السائق" class="w-8 h-8 rounded-full" />
+                                    }
+                                    <div>
+                                        <p class="font-medium text-gray-900">@Model.DriverFullName</p>
+                                        <p class="text-sm text-gray-600">@Model.DriverUserName</p>
+                                        <p class="text-sm text-gray-600">@Model.DriverPhoneNumber</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">العنوان</p>
+                                <p class="font-medium text-gray-900">@Model.Order.AddressId</p>
+                            </div>
+
+                            <!-- Notes -->
+                            @if (!string.IsNullOrEmpty(Model.Order.Note))
+                            {
+                                <div>
+                                    <p class="text-sm text-gray-600 mb-1">ملاحظات</p>
+                                    <p class="font-medium text-gray-900">@Model.Order.Note</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,105 @@
+@model wawapi.Models.Product
+@{
+    ViewData["Title"] = "حذف المنتج";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">حذف المنتج</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="bg-red-50 border-l-4 border-red-400 p-4 mb-6">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-exclamation-triangle text-red-400 text-xl"></i>
+                </div>
+                <div class="mr-3">
+                    <p class="text-sm text-red-700">
+                        هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Product Images -->
+            <div>
+                <h3 class="text-lg font-medium text-gray-900 mb-4">صور المنتج</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="relative aspect-square">
+                            <img src="@image" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">معلومات المنتج</h3>
+                    <dl class="grid grid-cols-1 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">اسم المنتج</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.Name</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">السعر</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.Price ريال</dd>
+                        </div>
+
+                        @if (Model.DiscountedPrice>0)
+                        {
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <dt class="text-sm font-medium text-gray-500">السعر بعد الخصم</dt>
+                                <dd class="mt-1 text-lg text-gray-900">@Model.DiscountedPrice ريال</dd>
+                            </div>
+                        }
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">الكمية المتوفرة</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.StockQuantity قطعة</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">الحالة</dt>
+                            <dd class="mt-1">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @(Model.IsEnabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")">
+                                    @(Model.IsEnabled ? "متوفر" : "غير متوفر")
+                                </span>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">وصف المنتج</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="text-gray-900 whitespace-pre-line">@Model.Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post" class="mt-8">
+            <input type="hidden" asp-for="Id" />
+            <div class="flex justify-end space-x-4">
+                <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                    إلغاء
+                </a>
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                    <i class="bi bi-trash ml-2"></i>
+                    حذف المنتج
+                </button>
+            </div>
+        </form>
+    </div>
+</div> 

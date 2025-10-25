@@ -1,0 +1,119 @@
+@model wawapi.ViewModels.UserDetailResponse
+@{
+    ViewData["Title"] = "تفاصيل المتجر";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="bi bi-shop text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">تفاصيل المتجر</h2>
+                        <p class="text-sm text-gray-600">عرض تفاصيل المتجر</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Profile Image -->
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">الصورة الشخصية</h3>
+                    <div class="w-32 h-32 rounded-full overflow-hidden border border-gray-200">
+                                @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                                {
+                                    <img src="@Model.ProfileImage" alt="@Model.FullName" class="w-full h-full object-cover" />
+                                }
+                                else
+                                {
+                                    <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                <i class="bi bi-person text-gray-400 text-4xl"></i>
+                                    </div>
+                                }
+                            </div>
+                </div>
+
+                <!-- Seller Logo -->
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">شعار المتجر</h3>
+                    <div class="w-32 h-32 rounded-lg overflow-hidden border border-gray-200">
+                        @if (!string.IsNullOrEmpty(Model.SellerLogo))
+                        {
+                            <img src="@Model.SellerLogo" alt="شعار المتجر" class="w-full h-full object-cover" />
+                        }
+                        else
+                        {
+                            <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                <i class="bi bi-shop text-gray-400 text-4xl"></i>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                        <!-- Basic Info -->
+                <div class="md:col-span-2">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">المعلومات الأساسية</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">الاسم الكامل</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.FullName</div>
+                                </div>
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">اسم المستخدم</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.UserName</div>
+                                </div>
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">البريد الإلكتروني</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.Email</div>
+                                </div>
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">المدينة</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.City</div>
+                        </div>
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">رمز الجهاز</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.DeviceToken</div>
+                                </div>
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">مركبة السائق</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.DriverVehicle</div>
+                                </div>
+                            </div>
+                        </div>
+
+                <!-- Location -->
+                <div class="md:col-span-2">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">الموقع</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                            <label class="block text-sm font-medium text-gray-700">خط العرض</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.Latitude</div>
+                                </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">خط الطول</label>
+                            <div class="mt-1 text-sm text-gray-900">@Model.Longitude</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-6 flex items-center justify-end space-x-3 space-x-reverse">
+                <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="bi bi-arrow-right ml-2"></i>
+                    العودة للقائمة
+                </a>
+                <a href="@Url.Action("Edit", new { id = Model.Id })" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="bi bi-pencil ml-2"></i>
+                    تعديل
+                </a>
+            </div>
+        </div>
+    </div>
+</div> 

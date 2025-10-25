@@ -1,0 +1,75 @@
+@model wawapi.ViewModels.UserDetailResponse
+@{
+    ViewData["Title"] = "حذف السائق";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                    <i class="bi bi-trash text-red-500"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">حذف السائق</h2>
+                    <p class="text-sm text-gray-600">هل أنت متأكد من حذف هذا السائق؟</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="bi bi-exclamation-triangle text-red-500"></i>
+                    <p class="text-red-700">هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع البيانات المرتبطة بهذا السائق.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <!-- Driver Info -->
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">معلومات السائق</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <div class="w-16 h-16 rounded-full overflow-hidden">
+                                <img src="@Model.ProfileImage" alt="@Model.FullName" class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900">@Model.FullName</h4>
+                                <p class="text-sm text-gray-600">@Model.Email</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-600">المدينة</p>
+                                <p class="font-medium text-gray-900">@Model.City</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600">الحالة</p>
+                                <p class="font-medium text-gray-900">@(Model.Status=="Active" ? "نشط" : "غير نشط")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-end space-x-3 space-x-reverse">
+                <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="bi bi-x-lg ml-2"></i>
+                    إلغاء
+                </a>
+                <form asp-action="Delete" method="post" class="inline">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">
+                        <i class="bi bi-trash ml-2"></i>
+                        حذف
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,442 @@
+@model wawapi.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم";
+    ViewData["Subtitle"] = "نظرة عامة على النظام";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <!-- Total Orders -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-sm p-6 border border-blue-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-blue-600 mb-1">إجمالي الطلبات</p>
+                    <h3 class="text-2xl font-bold text-blue-900">@Model.OrdersStats.TotalOrders</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
+                    <i class="bi bi-cart text-blue-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-green-500 flex items-center">
+                    <i class="bi bi-arrow-up ml-1"></i>
+                    @(Model.OrdersStats.OrdersByDay.Count > 1 ? 
+                        ((Model.OrdersStats.OrdersByDay.Last().Value - Model.OrdersStats.OrdersByDay[^2].Value) / Model.OrdersStats.OrdersByDay[^2].Value * 100).ToString("N1") : "0")%
+                </span>
+                <span class="text-blue-600/70 mr-2">منذ آخر يوم</span>
+            </div>
+        </div>
+
+        <!-- Total Earnings -->
+        <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl shadow-sm p-6 border border-emerald-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-emerald-600 mb-1">إجمالي الأرباح</p>
+                    <h3 class="text-2xl font-bold text-emerald-900">@Model.EarningsStats.TotalEarnings.ToString("N2") ريال</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                    <i class="bi bi-currency-dollar text-emerald-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-green-500 flex items-center">
+                    <i class="bi bi-arrow-up ml-1"></i>
+                    @(Model.EarningsStats.EarningsByDay.Count > 1 ? 
+                        ((Model.EarningsStats.EarningsByDay.Last().Value - Model.EarningsStats.EarningsByDay[^2].Value) / Model.EarningsStats.EarningsByDay[^2].Value * 100).ToString("N1") : "0")%
+                </span>
+                <span class="text-emerald-600/70 mr-2">منذ آخر يوم</span>
+            </div>
+        </div>
+
+        <!-- Total Customers -->
+        <div class="bg-gradient-to-br from-violet-50 to-violet-100 rounded-xl shadow-sm p-6 border border-violet-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-violet-600 mb-1">إجمالي العملاء</p>
+                    <h3 class="text-2xl font-bold text-violet-900">@Model.GrowthStats.TotalCustomers</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-violet-500/20 flex items-center justify-center">
+                    <i class="bi bi-people text-violet-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-green-500 flex items-center">
+                    <i class="bi bi-arrow-up ml-1"></i>
+                    @(Model.GrowthStats.CustomersGrowth.Count > 1 ? 
+                        ((Model.GrowthStats.CustomersGrowth.Last().Value - Model.GrowthStats.CustomersGrowth[^2].Value) / Model.GrowthStats.CustomersGrowth[^2].Value * 100).ToString("N1") : "0")%
+                </span>
+                <span class="text-violet-600/70 mr-2">منذ آخر يوم</span>
+            </div>
+        </div>
+
+        <!-- Total Stores -->
+        <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl shadow-sm p-6 border border-amber-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-amber-600 mb-1">إجمالي المتاجر</p>
+                    <h3 class="text-2xl font-bold text-amber-900">@Model.GrowthStats.TotalStores</h3>
+                </div>
+                <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
+                    <i class="bi bi-shop text-amber-600 text-xl"></i>
+                </div>
+            </div>
+            <div class="mt-4 flex items-center text-sm">
+                <span class="text-green-500 flex items-center">
+                    <i class="bi bi-arrow-up ml-1"></i>
+                    @(Model.GrowthStats.StoresGrowth.Count > 1 ? 
+                        ((Model.GrowthStats.StoresGrowth.Last().Value - Model.GrowthStats.StoresGrowth[^2].Value) / Model.GrowthStats.StoresGrowth[^2].Value * 100).ToString("N1") : "0")%
+                </span>
+                <span class="text-amber-600/70 mr-2">منذ آخر يوم</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Orders Chart -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">الطلبات</h3>
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <button class="px-3 py-1 text-sm rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors">اليوم</button>
+                    <button class="px-3 py-1 text-sm rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">الأسبوع</button>
+                    <button class="px-3 py-1 text-sm rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">الشهر</button>
+                </div>
+            </div>
+            <div id="ordersChart" style="height: 300px;"></div>
+        </div>
+
+        <!-- Earnings Chart -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">الأرباح</h3>
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <button class="px-3 py-1 text-sm rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors">اليوم</button>
+                    <button class="px-3 py-1 text-sm rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">الأسبوع</button>
+                    <button class="px-3 py-1 text-sm rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">الشهر</button>
+                </div>
+            </div>
+            <div id="earningsChart" style="height: 300px;"></div>
+        </div>
+    </div>
+
+    <!-- Growth Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- Customers Growth -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">نمو العملاء</h3>
+            <div id="customersGrowthChart" style="height: 200px;"></div>
+        </div>
+
+        <!-- Drivers Growth -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">نمو السائقين</h3>
+            <div id="driversGrowthChart" style="height: 200px;"></div>
+        </div>
+
+        <!-- Stores Growth -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">نمو المتاجر</h3>
+            <div id="storesGrowthChart" style="height: 200px;"></div>
+        </div>
+    </div>
+
+    <!-- Store and Driver Earnings -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Top Stores -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">أفضل المتاجر</h3>
+            <div class="space-y-4">
+                @foreach (var store in Model.TopStores)
+                {
+                    <div class="flex items-center justify-between p-4 bg-amber-50/50 rounded-lg border border-amber-100">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            @if (!string.IsNullOrEmpty(store.Image))
+                            {
+                                <img src="@store.Image" alt="@store.Name" class="w-10 h-10 rounded-full border-2 border-amber-200" />
+                            }
+                            <div>
+                                <p class="font-medium text-amber-900">@store.Name</p>
+                                <p class="text-sm text-amber-600">@store.TotalCount طلب</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium text-amber-900">@store.TotalAmount.ToString("N2") ريال</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Top Drivers -->
+        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">أفضل السائقين</h3>
+            <div class="space-y-4">
+                @foreach (var driver in Model.TopDrivers)
+                {
+                    <div class="flex items-center justify-between p-4 bg-violet-50/50 rounded-lg border border-violet-100">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            @if (!string.IsNullOrEmpty(driver.Image))
+                            {
+                                <img src="@driver.Image" alt="@driver.Name" class="w-10 h-10 rounded-full border-2 border-violet-200" />
+                            }
+                            <div>
+                                <p class="font-medium text-violet-900">@driver.Name</p>
+                                <p class="text-sm text-violet-600">@driver.TotalCount توصيل</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-medium text-violet-900">@driver.TotalAmount.ToString("N2") ريال</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">آخر الطلبات</h3>
+            <a href="/Orders" class="text-sm text-blue-600 hover:text-blue-700 font-medium">عرض الكل</a>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">رقم الطلب</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">العميل</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المتجر</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المبلغ</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @foreach (var order in Model.RecentOrders)
+                    {
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">@order.OrderNumber</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@order.UserId</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@order.StoreId</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@order.TotalAmount.ToString("N2") ريال</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                    @(order.Status switch {
+                                        "Pending" => "bg-yellow-100 text-yellow-800",
+                                        "Processing" => "bg-blue-100 text-blue-800",
+                                        "Delivered" => "bg-green-100 text-green-800",
+                                        "Cancelled" => "bg-red-100 text-red-800",
+                                        _ => "bg-gray-100 text-gray-800"
+                                    })">
+                                    @(order.Status switch {
+                                        "Pending" => "قيد الانتظار",
+                                        "Processing" => "قيد المعالجة",
+                                        "Delivered" => "تم التوصيل",
+                                        "Cancelled" => "ملغي",
+                                        _ => order.Status
+                                    })
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        // Common chart options
+        const commonOptions = {
+            chart: {
+                type: 'area',
+                height: 350,
+                fontFamily: 'Cairo, sans-serif',
+                toolbar: {
+                    show: false
+                },
+                animations: {
+                    enabled: true,
+                    easing: 'easeinout',
+                    speed: 800,
+                    animateGradually: {
+                        enabled: true,
+                        delay: 150
+                    },
+                    dynamicAnimation: {
+                        enabled: true,
+                        speed: 350
+                    }
+                }
+            },
+            stroke: {
+                curve: 'smooth',
+                width: 2
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.7,
+                    opacityTo: 0.2,
+                    stops: [0, 90, 100]
+                }
+            },
+            grid: {
+                borderColor: '#f1f1f1',
+                strokeDashArray: 4,
+                xaxis: {
+                    lines: {
+                        show: true
+                    }
+                }
+            },
+            xaxis: {
+                labels: {
+                    style: {
+                        fontFamily: 'Cairo',
+                        fontSize: '12px'
+                    }
+                },
+                axisBorder: {
+                    show: false
+                },
+                axisTicks: {
+                    show: false
+                }
+            },
+            yaxis: {
+                labels: {
+                    style: {
+                        fontFamily: 'Cairo',
+                        fontSize: '12px'
+                    },
+                    formatter: function(value) {
+                        return new Intl.NumberFormat('ar-SA').format(value);
+                    }
+                }
+            },
+            tooltip: {
+                theme: 'light',
+                x: {
+                    format: 'dd/MM/yy'
+                },
+                y: {
+                    formatter: function(value) {
+                        return new Intl.NumberFormat('ar-SA').format(value);
+                    }
+                }
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'right',
+                fontFamily: 'Cairo',
+                fontSize: '12px',
+                markers: {
+                    radius: 12
+                }
+            }
+        };
+
+        // Orders Chart
+        const ordersOptions = {
+            ...commonOptions,
+            series: [{
+                name: 'الطلبات',
+                data: @Json.Serialize(Model.OrdersStats.OrdersByDay.Select(d => d.Value))
+            }],
+            colors: ['#3B82F6'],
+            xaxis: {
+                ...commonOptions.xaxis,
+                categories: @Json.Serialize(Model.OrdersStats.OrdersByDay.Select(d => d.Label))
+            }
+        };
+        new ApexCharts(document.querySelector("#ordersChart"), ordersOptions).render();
+
+        // Earnings Chart
+        const earningsOptions = {
+            ...commonOptions,
+            series: [{
+                name: 'الأرباح',
+                data: @Json.Serialize(Model.EarningsStats.EarningsByDay.Select(d => d.Value))
+            }],
+            colors: ['#10B981'],
+            xaxis: {
+                ...commonOptions.xaxis,
+                categories: @Json.Serialize(Model.EarningsStats.EarningsByDay.Select(d => d.Label))
+            },
+            tooltip: {
+                ...commonOptions.tooltip,
+                y: {
+                    formatter: function(value) {
+                        return new Intl.NumberFormat('ar-SA', { style: 'currency', currency: 'SAR' }).format(value);
+                    }
+                }
+            }
+        };
+        new ApexCharts(document.querySelector("#earningsChart"), earningsOptions).render();
+
+        // Customers Growth Chart
+        const customersOptions = {
+            ...commonOptions,
+            series: [{
+                name: 'العملاء',
+                data: @Json.Serialize(Model.GrowthStats.CustomersGrowth.Select(d => d.Value))
+            }],
+            colors: ['#8B5CF6'],
+            xaxis: {
+                ...commonOptions.xaxis,
+                categories: @Json.Serialize(Model.GrowthStats.CustomersGrowth.Select(d => d.Label))
+            }
+        };
+        new ApexCharts(document.querySelector("#customersGrowthChart"), customersOptions).render();
+
+        // Drivers Growth Chart
+        const driversOptions = {
+            ...commonOptions,
+            series: [{
+                name: 'السائقين',
+                data: @Json.Serialize(Model.GrowthStats.DriversGrowth.Select(d => d.Value))
+            }],
+            colors: ['#F59E0B'],
+            xaxis: {
+                ...commonOptions.xaxis,
+                categories: @Json.Serialize(Model.GrowthStats.DriversGrowth.Select(d => d.Label))
+            }
+        };
+        new ApexCharts(document.querySelector("#driversGrowthChart"), driversOptions).render();
+
+        // Stores Growth Chart
+        const storesOptions = {
+            ...commonOptions,
+            series: [{
+                name: 'المتاجر',
+                data: @Json.Serialize(Model.GrowthStats.StoresGrowth.Select(d => d.Value))
+            }],
+            colors: ['#EF4444'],
+            xaxis: {
+                ...commonOptions.xaxis,
+                categories: @Json.Serialize(Model.GrowthStats.StoresGrowth.Select(d => d.Label))
+            }
+        };
+        new ApexCharts(document.querySelector("#storesGrowthChart"), storesOptions).render();
+
+        // Time period filter functionality
+        document.querySelectorAll('.chart-period-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const chartId = this.closest('.chart-container').querySelector('[id$="Chart"]').id;
+                const period = this.dataset.period;
+                
+                // Update chart data based on period
+                // This is a placeholder - you'll need to implement the actual data filtering
+                console.log(`Filtering ${chartId} for period: ${period}`);
+            });
+        });
+    </script>
+} 

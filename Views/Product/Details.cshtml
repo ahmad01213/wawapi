@@ -1,0 +1,92 @@
+@model wawapi.Models.Product
+@{
+    ViewData["Title"] = "تفاصيل المنتج";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">تفاصيل المنتج</h2>
+        <div class="flex space-x-4">
+            <a href="@Url.Action("Edit", new { id = Model.Id })" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                <i class="bi bi-pencil ml-2"></i>
+                تعديل
+            </a>
+            <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                <i class="bi bi-arrow-right ml-2"></i>
+                العودة للقائمة
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Product Images -->
+            <div>
+                <h3 class="text-lg font-medium text-gray-900 mb-4">صور المنتج</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="relative aspect-square">
+                            <img src="@image" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">معلومات المنتج</h3>
+                    <dl class="grid grid-cols-1 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">اسم المنتج</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.Name</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">السعر</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.Price ريال</dd>
+                        </div>
+
+                        @if (Model.DiscountedPrice>0)
+                        {
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <dt class="text-sm font-medium text-gray-500">السعر بعد الخصم</dt>
+                                <dd class="mt-1 text-lg text-gray-900">@Model.DiscountedPrice ريال</dd>
+                            </div>
+                        }
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">الكمية المتوفرة</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.StockQuantity قطعة</dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">الحالة</dt>
+                            <dd class="mt-1">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium @(Model.IsEnabled ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")">
+                                    @(Model.IsEnabled ? "متوفر" : "غير متوفر")
+                                </span>
+                            </dd>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <dt class="text-sm font-medium text-gray-500">تاريخ الإنشاء</dt>
+                            <dd class="mt-1 text-lg text-gray-900">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+                        </div>
+
+                      
+                    </dl>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">وصف المنتج</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="text-gray-900 whitespace-pre-line">@Model.Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

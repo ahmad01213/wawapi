@@ -1,0 +1,194 @@
+@model (List<wawapi.ViewModels.UserDetailResponse> Users, int TotalCount)
+@{
+    ViewData["Title"] = "العملاء";
+    Layout = "_DashboardLayout";
+    const int pageSize = 10;
+    var totalPages = (int)Math.Ceiling((double)Model.TotalCount / pageSize);
+    var currentPage = Context.Request.Query["page"].ToString() != "" ? int.Parse(Context.Request.Query["page"]) : 1;
+    var searchQuery = Context.Request.Query["search"].ToString();
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="bi bi-people text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">العملاء</h2>
+                        <p class="text-sm text-gray-600">إدارة العملاء وتفاصيلهم</p>
+                    </div>
+                </div>
+                <a href="@Url.Action("Create")" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="bi bi-plus-lg ml-2"></i>
+                    إضافة عميل جديد
+                </a>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="px-6 py-4 bg-gray-50 border-b border-gray-100">
+            <form method="get" class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <div class="relative">
+                        <input type="text" name="search" value="@searchQuery" 
+                               class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                               placeholder="ابحث عن عميل...">
+                        <div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="bi bi-search"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="bi bi-search ml-2"></i>
+                        بحث
+                    </button>
+                    @if (!string.IsNullOrEmpty(searchQuery))
+                    {
+                        <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                            <i class="bi bi-x-lg ml-2"></i>
+                            إلغاء البحث
+                        </a>
+                    }
+                </div>
+            </form>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="px-6 py-4 bg-green-50 border-b border-green-100">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="bi bi-check-circle text-green-500"></i>
+                    <p class="text-green-700">@TempData["SuccessMessage"]</p>
+                </div>
+            </div>
+        }
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الصورة</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الاسم الكامل</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">اسم المستخدم</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">البريد الإلكتروني</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">رقم الهاتف</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المدينة</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @if (Model.Users.Any())
+                    {
+                        @for (int i = 0; i < Model.Users.Count; i++)
+                        {
+                            var customer = Model.Users[i];
+                            var rowNumber = ((currentPage - 1) * pageSize) + i + 1;
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@rowNumber</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="w-10 h-10 rounded-full overflow-hidden border border-gray-100">
+                                        @if (!string.IsNullOrEmpty(customer.ProfileImage))
+                                        {
+                                            <img src="@customer.ProfileImage" alt="@customer.FullName" class="w-full h-full object-cover" />
+                                        }
+                                        else
+                                        {
+                                            <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                                <i class="bi bi-person text-gray-400"></i>
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-gray-900">@customer.FullName</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@customer.UserName</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@customer.Email</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@customer.UserName</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@customer.City</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                        @(customer.Status == "Active" ? "bg-green-100 text-green-800" : 
+                                          customer.Status == "Pending" ? "bg-yellow-100 text-yellow-800" : 
+                                          "bg-red-100 text-red-800")">
+                                        @(customer.Status == "Active" ? "نشط" : 
+                                          customer.Status == "Pending" ? "قيد الانتظار" : 
+                                          "محظور")
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <div class="flex items-center space-x-3 space-x-reverse">
+                                        <a href="@Url.Action("Edit", new { id = customer.Id })" class="text-primary hover:text-primary/80" title="تعديل">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { id = customer.Id })" class="text-gray-600 hover:text-gray-900" title="التفاصيل">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = customer.Id })" class="text-red-600 hover:text-red-900" title="حذف">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="px-6 py-4 text-center text-gray-500">
+                                لا يوجد عملاء
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages > 1)
+        {
+            <div class="px-6 py-4 bg-gray-50 border-t border-gray-100">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
+                    <div class="text-sm text-gray-700">
+                        عرض <span class="font-medium">@(((currentPage - 1) * pageSize) + 1)</span> إلى 
+                        <span class="font-medium">@(Math.Min(currentPage * pageSize, Model.TotalCount))</span> من 
+                        <span class="font-medium">@Model.TotalCount</span> عميل
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        @if (currentPage > 1)
+                        {
+                            <a href="@Url.Action("Index", new { page = currentPage - 1, search = searchQuery })" 
+                               class="px-3 py-1 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                                السابق
+                            </a>
+                        }
+                        
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            <a href="@Url.Action("Index", new { page = i, search = searchQuery })" 
+                               class="px-3 py-1 border @(i == currentPage ? "border-primary bg-primary text-white" : "border-gray-300 text-gray-700") rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors">
+                                @i
+                            </a>
+                        }
+
+                        @if (currentPage < totalPages)
+                        {
+                            <a href="@Url.Action("Index", new { page = currentPage + 1, search = searchQuery })" 
+                               class="px-3 py-1 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                                التالي
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div> 

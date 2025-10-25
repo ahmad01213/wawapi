@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "wawapi", "wawapi.csproj", "{F6D7CDA6-00FC-41CC-BF3D-FD157BBF70E0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F6D7CDA6-00FC-41CC-BF3D-FD157BBF70E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6D7CDA6-00FC-41CC-BF3D-FD157BBF70E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6D7CDA6-00FC-41CC-BF3D-FD157BBF70E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6D7CDA6-00FC-41CC-BF3D-FD157BBF70E0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5D7B58C8-C6F0-4926-A08E-F15DCA423FF5}
+	EndGlobalSection
+EndGlobal

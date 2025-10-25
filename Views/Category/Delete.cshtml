@@ -1,0 +1,62 @@
+@model wawapi.Models.Category
+@{
+    ViewData["Title"] = "حذف التصنيف";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">حذف التصنيف</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+            <div class="flex items-center text-red-700">
+                <i class="bi bi-exclamation-triangle text-xl ml-2"></i>
+                <p class="font-medium">هل أنت متأكد من حذف هذا التصنيف؟</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+                <dl class="grid grid-cols-3 gap-4">
+                    <dt class="text-sm font-medium text-gray-500">اسم التصنيف</dt>
+                    <dd class="col-span-2 text-sm text-gray-900">@Model.Name</dd>
+
+                    <dt class="text-sm font-medium text-gray-500">التصنيف الأب</dt>
+                    <dd class="col-span-2 text-sm text-gray-900">
+                        @{
+                            var parentCategories = ViewBag.ParentCategories as List<wawapi.Models.Category>;
+                            var parentCategory = parentCategories?.FirstOrDefault(p => p.Id == Model.ParentCategoryId);
+                        }
+                        @(parentCategory?.Name ?? "-")
+                    </dd>
+
+                    <dt class="text-sm font-medium text-gray-500">تاريخ الإنشاء</dt>
+                    <dd class="col-span-2 text-sm text-gray-900">@Model.CreatedAt.ToString("yyyy/MM/dd")</dd>
+                </dl>
+            </div>
+
+            <div class="flex justify-center items-start">
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="text-center">
+                        <img src="@Model.Image" alt="@Model.Name" class="max-w-[200px] rounded-lg shadow-sm" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post" class="mt-6">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                <i class="bi bi-trash ml-2"></i>
+                تأكيد الحذف
+            </button>
+        </form>
+    </div>
+</div> 

@@ -1,0 +1,60 @@
+@model wawapi.Models.Banner
+@{
+    ViewData["Title"] = "تفاصيل البانر";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">تفاصيل البانر</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="md:col-span-2">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">صورة البانر</h3>
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image" alt="Banner Image" class="w-full h-64 object-cover rounded-lg" />
+                }
+                else
+                {
+                    <div class="w-full h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                        <i class="bi bi-image text-gray-400 text-4xl"></i>
+                    </div>
+                }
+            </div>
+
+            <div>
+                <h3 class="text-lg font-medium text-gray-900 mb-4">معلومات البانر</h3>
+                <dl class="space-y-4">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">الرابط</dt>
+                        <dd class="mt-1">
+                            <a href="@Model.Link" target="_blank" class="text-primary hover:underline">@Model.Link</a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">تاريخ الإنشاء</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-6 flex justify-end space-x-3 space-x-reverse">
+            <a href="@Url.Action("Edit", new { id = Model.Id })" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                <i class="bi bi-pencil ml-2"></i>
+                تعديل
+            </a>
+            <a href="@Url.Action("Delete", new { id = Model.Id })" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                <i class="bi bi-trash ml-2"></i>
+                حذف
+            </a>
+        </div>
+    </div>
+</div> 

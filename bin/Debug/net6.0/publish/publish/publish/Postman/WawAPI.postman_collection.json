@@ -1,0 +1,387 @@
+{
+	"info": {
+		"_postman_id": "random-uuid",
+		"name": "WawAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Check Username",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserName",
+									"value": "john_doe",
+									"type": "text"
+								},
+								{
+									"key": "role",
+									"value": "customer",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/check-username",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"check-username"
+							]
+						}
+					}
+				},
+				{
+					"name": "Customer Signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserName",
+									"value": "john_doe",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "john@example.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "StrongPass123!",
+									"type": "text"
+								},
+								{
+									"key": "Role",
+									"value": "customer",
+									"type": "text"
+								},
+								{
+									"key": "DeviceToken",
+									"value": "fcm-token-123",
+									"type": "text"
+								},
+								{
+									"key": "Status",
+									"value": "active",
+									"type": "text"
+								},
+								{
+									"key": "Code",
+									"value": "USER123",
+									"type": "text"
+								},
+								{
+									"key": "City",
+									"value": "New York",
+									"type": "text"
+								},
+								{
+									"key": "Latitude",
+									"value": "40.7128",
+									"type": "text"
+								},
+								{
+									"key": "Longitude",
+									"value": "-74.0060",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/signup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"signup"
+							]
+						}
+					}
+				},
+				{
+					"name": "Admin Signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserName",
+									"value": "admin_user",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "admin@example.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "AdminPass123!",
+									"type": "text"
+								},
+								{
+									"key": "Role",
+									"value": "admin",
+									"type": "text"
+								},
+								{
+									"key": "Status",
+									"value": "active",
+									"type": "text"
+								},
+								{
+									"key": "Code",
+									"value": "ADMIN123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/admin-signup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin-signup"
+							]
+						}
+					}
+				},
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserName",
+									"value": "john_doe",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "StrongPass123!",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/user-login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user-login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserName",
+									"value": "admin_user",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "AdminPass123!",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/admin-login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin-login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "UserId",
+									"value": "user-id-123",
+									"type": "text"
+								},
+								{
+									"key": "UserName",
+									"value": "john_doe_updated",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "john_updated@example.com",
+									"type": "text"
+								},
+								{
+									"key": "City",
+									"value": "Los Angeles",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update-user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update-user"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/get-user?UserId=user-id-123",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"get-user"
+							],
+							"query": [
+								{
+									"key": "UserId",
+									"value": "user-id-123"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Device Token",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "Token",
+									"value": "new-fcm-token-456",
+									"type": "text"
+								},
+								{
+									"key": "UserId",
+									"value": "user-id-123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/update-device-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"update-device-token"
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Account",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "userId",
+									"value": "user-id-123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/delete-accounte",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"delete-accounte"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5030",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "your-jwt-token-here",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,87 @@
+@model wawapi.Models.Banner
+@{
+    ViewData["Title"] = "إضافة بانر";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">إضافة بانر</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <form asp-action="Create" asp-controller="Banner" method="post" enctype="multipart/form-data" class="space-y-6">
+            <div asp-validation-summary="ModelOnly" class="text-red-600"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="bi bi-image ml-1"></i>
+                        صورة البانر
+                    </label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-primary transition-colors">
+                        <div class="space-y-1 text-center">
+                            <div class="flex text-sm text-gray-600">
+                                <label for="imageFile" class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-primary/80 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary">
+                                    <span>رفع صورة جديدة</span>
+                                    <input id="imageFile" name="imageFile" type="file" class="sr-only" accept="image/*" required>
+                                </label>
+                                <p class="pr-1">أو اسحب وأفلت</p>
+                            </div>
+                            <p class="text-xs text-gray-500">PNG, JPG, GIF حتى 10MB</p>
+                        </div>
+                    </div>
+                    <div id="image-preview" class="mt-4 flex justify-center">
+                        <img id="preview-image" class="hidden h-48 w-full object-cover rounded" />
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label asp-for="Link" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="bi bi-link-45deg ml-1"></i>
+                        رابط البانر
+                    </label>
+                    <div class="relative">
+                        <input type="url" asp-for="Link" name="Link" class="w-full pr-10 pl-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="أدخل رابط البانر" required />
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="bi bi-link text-gray-400"></i>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Link" class="text-red-600 text-sm"></span>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button type="submit" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="bi bi-check-lg ml-2"></i>
+                    حفظ
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Image preview
+        const imageInput = document.getElementById('imageFile');
+        const previewImage = document.getElementById('preview-image');
+
+        imageInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    previewImage.classList.remove('hidden');
+                }
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    </script>
+} 

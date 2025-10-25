@@ -1,0 +1,85 @@
+@model wawapi.ViewModels.UserDetailResponse
+@{
+    ViewData["Title"] = "تفاصيل السائق";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-gray-100">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="bi bi-truck text-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">تفاصيل السائق</h2>
+                        <p class="text-sm text-gray-600">عرض معلومات السائق</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <a href="@Url.Action("Edit", new { id = Model.Id })" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="bi bi-pencil ml-2"></i>
+                        تعديل
+                    </a>
+                    <a href="@Url.Action("Index")" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                        <i class="bi bi-arrow-right ml-2"></i>
+                        عودة
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Profile Section -->
+                <div class="md:col-span-1">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <div class="flex flex-col items-center">
+                            <div class="w-32 h-32 rounded-full overflow-hidden mb-4">
+                                <img src="@Model.ProfileImage" alt="@Model.FullName" class="w-full h-full object-cover" />
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-1">@Model.FullName</h3>
+                            <p class="text-gray-600 mb-4">@Model.Email</p>
+                            <div class="w-full">
+                                <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">الحالة</span>
+                                    <span class="font-medium text-gray-900">@(Model.Status=="Active" ? "نشط" : "غير نشط")</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2 border-b border-gray-200">
+                                    <span class="text-gray-600">المدينة</span>
+                                    <span class="font-medium text-gray-900">@Model.City</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2">
+                                    <span class="text-gray-600">تاريخ التسجيل</span>
+                                    <span class="font-medium text-gray-900">@Model.CreatedAt.ToString()</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="md:col-span-2">
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">معلومات إضافية</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">اسم المستخدم</p>
+                                <p class="font-medium text-gray-900">@Model.UserName</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 mb-1">رقم الهاتف</p>
+                                <p class="font-medium text-gray-900">@Model.UserName</p>
+                            </div>
+                        
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

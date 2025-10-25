@@ -1,0 +1,59 @@
+@model wawapi.Models.Brand
+@{
+    ViewData["Title"] = "حذف العلامة التجارية";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">حذف العلامة التجارية</h2>
+        <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+            <i class="bi bi-arrow-right ml-2"></i>
+            العودة للقائمة
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="text-center mb-6">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                <i class="bi bi-exclamation-triangle text-red-600 text-xl"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">هل أنت متأكد من حذف هذه العلامة التجارية؟</h3>
+            <p class="text-sm text-gray-500">لا يمكن التراجع عن هذا الإجراء.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+                <h4 class="text-sm font-medium text-gray-500 mb-2">معلومات العلامة التجارية</h4>
+                <dl class="space-y-2">
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">الاسم</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.Name</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-medium text-gray-500">تاريخ الإنشاء</dt>
+                        <dd class="mt-1 text-sm text-gray-900">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</dd>
+                    </div>
+                </dl>
+            </div>
+            <div>
+                <h4 class="text-sm font-medium text-gray-500 mb-2">الشعار</h4>
+                <div class="flex justify-center">
+                    <img src="@Model.Lgo" alt="@Model.Name" class="h-32 w-32 object-contain" />
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post" class="flex justify-end space-x-3 space-x-reverse">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <a href="@Url.Action("Index")" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                إلغاء
+            </a>
+            <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                <i class="bi bi-trash ml-2"></i>
+                حذف
+            </button>
+        </form>
+    </div>
+</div> 

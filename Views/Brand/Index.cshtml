@@ -1,0 +1,93 @@
+@model IEnumerable<wawapi.Models.Brand>
+@{
+    ViewData["Title"] = "العلامات التجارية";
+    Layout = "_DashboardLayout";
+}
+
+<div class="container-fluid p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">العلامات التجارية</h2>
+        <a href="@Url.Action("Create")" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+            <i class="bi bi-plus-lg ml-2"></i>
+            إضافة علامة تجارية
+        </a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm">
+        <div class="p-4 border-b border-gray-200">
+            <form asp-action="Index" method="get" class="flex gap-4">
+                <div class="flex-1">
+                    <input type="text" name="searchString" value="@ViewBag.SearchString" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="ابحث عن علامة تجارية..." />
+                </div>
+                <button type="submit" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                    <i class="bi bi-search ml-1"></i>
+                    بحث
+                </button>
+            </form>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="bg-gray-50 text-right">
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">الشعار</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">الاسم</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الإنشاء</th>
+                        <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@item.Id</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                @if (!string.IsNullOrEmpty(item.Lgo))
+                                {
+                                    <img src="@item.Lgo" alt="@item.Name" class="h-10 w-10 object-contain" />
+                                }
+                                else
+                                {
+                                    <div class="h-10 w-10 bg-gray-100 rounded flex items-center justify-center">
+                                        <i class="bi bi-image text-gray-400"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@item.Name</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <div class="flex items-center gap-2">
+                                    <a href="@Url.Action("Edit", new { id = item.Id })" class="text-primary hover:text-primary/80">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="@Url.Action("Details", new { id = item.Id })" class="text-gray-600 hover:text-gray-800">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Delete", new { id = item.Id })" class="text-red-600 hover:text-red-800">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (ViewBag.TotalPages > 1)
+        {
+            <div class="px-6 py-4 border-t border-gray-200">
+                <div class="flex justify-center gap-2">
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <a href="@Url.Action("Index", new { page = i, searchString = ViewBag.SearchString })" 
+                           class="px-3 py-1 rounded-lg @(i == ViewBag.CurrentPage ? "bg-primary text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200")">
+                            @i
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div> 
